@@ -1,5 +1,6 @@
 "use client";
 
+import { Content } from "@/components/Content";
 import { useState, useCallback } from "react";
 import { Header } from "@/components/Header";
 import { Main } from "@/components/Main";
@@ -33,7 +34,9 @@ export default function Home() {
         onSignOutClick={handleSignOut}
         loading={loading}
       />
-      <Main userName={userName} permissions={permissions} />
+      <Main userName={userName}>
+        <Content permissions={permissions} />
+      </Main>
     </>
   );
 }
