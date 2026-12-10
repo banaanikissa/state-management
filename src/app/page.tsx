@@ -1,4 +1,5 @@
 "use client";
+
 import { useState, useCallback } from "react";
 import { Header } from "@/components/Header";
 import { Main } from "@/components/Main";
@@ -26,8 +27,13 @@ export default function Home() {
 
   return (
     <>
-      <Header />
-      <Main />
+      <Header
+        userName={userName}
+        onSignInClick={handleSignIn}
+        onSignOutClick={handleSignOut}
+        loading={loading}
+      />
+      <Main userName={userName} permissions={permissions} />
     </>
   );
 }
